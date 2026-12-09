@@ -1,0 +1,40 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "local-llm": {
+      "name": "local-llm",
+      "baseUrl": "https://llm.example.net/v1",
+      "api": "openai-completions",
+      "apiKey": "llmgw-example-key",
+      "models": [
+        {
+          "id": "myorg/qwen-thinking",
+          "contextWindow": 262144,
+          "maxTokens": 8192,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "reasoning": true
+        },
+        {
+          "id": "myorg/plain-model",
+          "contextWindow": 131072,
+          "maxTokens": 8192,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+        }
+      ]
+    },
+    "subs": {
+      "name": "subs",
+      "baseUrl": "https://subs.example.net/v1",
+      "api": "openai-completions",
+      "apiKey": "sk-example-key",
+      "models": [
+        {
+          "id": "goat/deepseek/deepseek-v4.1-flash",
+          "contextWindow": 1000000,
+          "maxTokens": 8192,
+          "cost": { "input": 0.13, "output": 0.65, "cacheRead": 0.002, "cacheWrite": 0 }
+        }
+      ]
+    }
+  }
+}
