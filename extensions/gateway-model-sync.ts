@@ -83,13 +83,25 @@ function detectReasoning(entry: any): boolean {
   );
 }
 
+// Label shown by clients that render `model.name` (T3 Code's model picker, for
+// instance). Gateways that publish a pretty `display_name` hide the upstream:
+// "vendor-a/foo" and "vendor-b/foo-1017" both render as "Foo" under the same
+// provider, which is indistinguishable in a flat list. Appending the entry's
+// `owned_by` keeps the pretty name and restores the distinction. Without a
+// pretty name the raw id is kept, since it already carries the upstream.
+function displayName(entry: any, md: any): string {
+  const pretty = md.display_name || entry.display_name;
+  if (!pretty) return entry.id;
+  return entry.owned_by ? `${pretty} · ${entry.owned_by}` : pretty;
+}
+
 function mapModel(entry: any, old?: any) {
   const md = entry.metadata || {};
   const caps = md.capabilities || {};
   const ov = OVERRIDES[entry.id] || {};
   const model: any = {
     id: entry.id,
-    name: md.display_name || entry.id,
+    name: displayName(entry, md),
     contextWindow: md.context_window ?? entry.context_length ?? ov.contextWindow ?? DEFAULTS.contextWindow,
     maxTokens: ov.maxTokens ?? DEFAULTS.maxTokens,
     input: caps.vision ? ["text", "image"] : ["text"],

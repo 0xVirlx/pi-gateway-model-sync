@@ -30,6 +30,10 @@ provider that declares `baseUrl` + `apiKey`:
      defaults to free)
    - `metadata.capabilities.reasoning` or `supported_parameters` containing
      `"reasoning"` → `reasoning: true`
+   - `metadata.display_name` → `name` (the label clients show). When the gateway
+     also publishes `owned_by` it is appended (`DeepSeek V4.1-Flash · goat`),
+     because pretty display names collapse different upstreams into one entry in
+     a flat picker.
 3. **Auto-cures `models.json`**: converges the static list with the live one
    (atomic write), preserving your curated per-model fields
    (`contextWindow`, `maxTokens`, `cost`, `reasoning`, `thinkingLevelMap`).
